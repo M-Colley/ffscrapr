@@ -32,3 +32,12 @@ test_that("connect functions set the rate limit of their own platform only", {
   assign("get.flea", function(...) stop("Fleaflicker limit"), envir = .ffscrapr_env)
   expect_error(fleaflicker_getendpoint("FetchLeagueRules"), "Fleaflicker limit")
 })
+
+test_that("connect functions accept rate_limit_number without rate_limit_seconds", {
+  for (platform in c("mfl", "sleeper", "espn", "fleaflicker")) {
+    expect_s3_class(
+      ff_connect(platform, season = 2024, league_id = "1", rate_limit_number = 3),
+      paste0(sub("fleaflicker", "flea", platform), "_conn")
+    )
+  }
+})

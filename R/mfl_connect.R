@@ -55,9 +55,7 @@ mfl_connect <- function(season = NULL,
     stop("rate_limit should be logical")
   }
 
-  if (!rate_limit ||
-    (!is.null(rate_limit_number) & !is.null(rate_limit_number))
-  ) {
+  if (!rate_limit || !(is.null(rate_limit_number) | is.null(rate_limit_seconds))) {
     .fn_set_ratelimit(rate_limit, "mfl", rate_limit_number, rate_limit_seconds)
   }
 

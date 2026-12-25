@@ -43,6 +43,9 @@ picks (v1.4.8.22)
 and 2 is now 887.02 instead of 887.2 (v1.4.8.22)
 - `ff_scoring()` for MFL works with purrr 1.3.0, in which `purrr::vec_depth()` is
 defunct (v1.4.8.22)
+- `mfl_connect()` no longer fails when `rate_limit_number` is passed without
+`rate_limit_seconds`; like the other connect functions, it keeps the default rate
+limit (v1.4.8.22)
 
 # ffscrapr 1.4.8
 
